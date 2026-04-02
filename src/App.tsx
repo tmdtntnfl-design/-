@@ -128,22 +128,37 @@ const Footer = ({ settings }: { settings: SiteSettings }) => (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
         <div className="col-span-1 md:col-span-2">
-          <a 
-            href="https://www.n-telecom.co.kr/ucl5653/view/open/selfopen_explain.aspx" 
-            className="flex items-center space-x-3 mb-6 hover:opacity-80 transition-opacity"
-          >
-            {settings.logoUrl ? (
+          <div className="flex items-center space-x-4 mb-6">
+            <a 
+              href="https://www.n-telecom.co.kr/ucl5653/view/open/selfopen_explain.aspx" 
+              className="flex items-center space-x-3 hover:opacity-80 transition-opacity"
+            >
+              {settings.logoUrl ? (
+                <img 
+                  src={settings.logoUrl} 
+                  alt={settings.siteName} 
+                  className="h-8 w-auto object-contain"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <Smartphone className="text-primary w-6 h-6" />
+              )}
+              <span className="text-xl font-bold">{settings.siteName}</span>
+            </a>
+            <a 
+              href="https://info.n-telecom.co.kr/customers/event_view.jsp?idx=455"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:opacity-80 transition-opacity"
+            >
               <img 
-                src={settings.logoUrl} 
-                alt={settings.siteName} 
-                className="h-8 w-auto object-contain"
+                src="https://i.ibb.co/QjM4Rwwf/image.jpg" 
+                alt="Event" 
+                className="h-48 w-auto object-contain rounded shadow-sm"
                 referrerPolicy="no-referrer"
               />
-            ) : (
-              <Smartphone className="text-primary w-6 h-6" />
-            )}
-            <span className="text-xl font-bold">{settings.siteName}</span>
-          </a>
+            </a>
+          </div>
           <p className="text-text-muted text-sm leading-relaxed max-w-md">
             앤텔레콤모바일은 KT/LG 공식 대리점으로, 누구나 쉽고 빠르게 3분 안에 셀프 개통할 수 있는 서비스를 제공합니다. 신용불량, 미납 연체자도 본인 명의 개통이 가능합니다.
           </p>
